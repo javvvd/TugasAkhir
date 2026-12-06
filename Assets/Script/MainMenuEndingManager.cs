@@ -72,7 +72,8 @@ public class MainMenuEndingManager : MonoBehaviour
         bool endingB = PlayerPrefs.GetInt("Ending_B_Unlocked", 0) == 1;
         bool endingC = PlayerPrefs.GetInt("Ending_C_Unlocked", 0) == 1;
         bool endingD = PlayerPrefs.GetInt("Ending_D_Unlocked", 0) == 1;
-        int totalUnlocked = (endingA ? 1 : 0) + (endingB ? 1 : 0) + (endingC ? 1 : 0) + (endingD ? 1 : 0);
+        bool endingE = PlayerPrefs.GetInt("Ending_E_Unlocked", 0) == 1;
+        int totalUnlocked = (endingA ? 1 : 0) + (endingB ? 1 : 0) + (endingC ? 1 : 0) + (endingD ? 1 : 0) + (endingE ? 1 : 0);
 
         // Fitur shortcut / pilih babak HANYA aktif jika sudah selesai minimal 1 ending
         bool isShortcutUnlocked = totalUnlocked >= 1;
@@ -80,7 +81,7 @@ public class MainMenuEndingManager : MonoBehaviour
         // 2. Perbarui CardEndingCollector
         if (cardGaleri != null)
         {
-            UpdateTampilanGaleri(cardGaleri, endingA, endingB, endingC, endingD, totalUnlocked);
+            UpdateTampilanGaleri(cardGaleri, endingA, endingB, endingC, endingD, endingE, totalUnlocked);
         }
 
         // 3. Tombol Shortcut / Pilih Babak
@@ -104,7 +105,7 @@ public class MainMenuEndingManager : MonoBehaviour
         }
     }
 
-    private void UpdateTampilanGaleri(GameObject card, bool ea, bool eb, bool ec, bool ed, int total)
+    private void UpdateTampilanGaleri(GameObject card, bool ea, bool eb, bool ec, bool ed, bool ee, int total)
     {
         if (card == null) return;
 
@@ -115,7 +116,7 @@ public class MainMenuEndingManager : MonoBehaviour
             TextMeshProUGUI tmpC = tCount.GetComponent<TextMeshProUGUI>();
             if (tmpC != null)
             {
-                tmpC.text = $"{total} / 4";
+                tmpC.text = $"{total} / 5";
             }
         }
 

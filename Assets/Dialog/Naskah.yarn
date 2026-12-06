@@ -1,8 +1,8 @@
-﻿title: Start
+title: Start
 position: 228,-115
 ---
 <<set_kamera_instan PLAYER pintu>>
-<<munculkan_teks Manager "Game ini memiliki 4 Ending">>
+<<munculkan_teks Manager "Game ini memiliki 5 Ending">>
 <<wait 3.5>>
 <<hapus_teks Manager>>
 <<wait 1>>
@@ -23,7 +23,6 @@ Raka: Capek banget... Seharian di kampus bener-bener nguras energi.
 Raka: Mana komputer lab kampus tadi rebutan minta ampun.
 Raka: Coba kalau aku punya laptop sendiri yang kencang... Nggak perlu repot-repot rebutan di kampus, bisa santai ngerjain tugas di kamar kos.
 Raka: Tapi laptop impian harganya lumayan mahal... Tabunganku di bank pas-pasan banget cuma ada 5 juta, itu pun harus dipotong buat bayar kos dan makan.
-Raka: Hhh... ke meja dulu deh, taruh tas sama istirahat bentar.
 <<pindah_ke_meja PLAYER 2.5>>
 <<wait 2.5>>
 Raka: Duduk di kursi emang nikmat setelah seharian capek.
@@ -74,8 +73,7 @@ Raka: Ha apa ini?
 <<putar_sfx AudioManager notif>>
 <<munculkan_pesan AppChatManager 2>>
 <<wait 2>>
-Raka: Hebat juga Bima ini. Dia ga pernah bilang mengerti saham.
-Raka: Tapi bisa untung jutaan.
+Raka: Hebat juga Bima ini. Dia ga pernah bilang mengerti saham, Tapi bisa untung jutaan.
 Raka: Coba kutelpon, penasaran caranya gimana.
 
 // Layar HP menyala dengan tampilan panggilan
@@ -94,8 +92,7 @@ Bima: Dia tuh influencer top. Kita nggak usah capek mikir, tinggal ikuti saja ar
 Raka: Grup VIP Influencer? Yakin kau itu aman? 
 Bima: Aman! Buktinya aku udah untung jutaan hari ini. Kau kalau mau, nanti aku invite ke grupnya deh. 
 Raka: Mmm... 
-Bima: Kalau kau takut dan cuma pake akun virtual doang, kapan bisa dapet untung besar.
-Bima: Udah, ntar ku kirim aja link grupnya. aku mau lanjut push rank.
+Bima: Kalau kau takut dan cuma pake akun virtual doang, kapan bisa dapet untung besar. Ntar ku kirim aja link grupnya.
 
 // Telepon dimatikan
 <<putar_sfx AudioManager klik>>
@@ -153,7 +150,6 @@ title: Fase_Heri_Datang
 
 Heri: Rak, lagi ngapain?
 Raka: Oh Heri, kirain siapa
-Raka: Lagi istirahat aja nyantai.
 Raka: Her, si Bima untung besar main saham! Aku mau ikut beli juga nih.
 Heri: Hah? Saham apa?
 Raka: Itu saham DUIT yang lagi rame karena naik terus.
@@ -161,17 +157,29 @@ Heri: Rak... Kau yakin? Udah pernah cek perusahaannya dulu belum?
 Raka: Belum sih. Tapi katanya influencer udah analisis, follower-nya ratusan ribu lho.
 Heri: Hmm... follower banyak nggak otomatis analisanya bener, Rak.
 Heri: Aku pernah baca kasus kayak gini. Ada influencer yang nyuruh orang beli saham biar harganya naik, terus jualan di pucuk. Yang rugi ya yang ikut-ikutan.
+<<tampilkan_panah_kamus GameManager>>
 Heri: Namanya skema Pump and Dump. Aku nggak bilang Bima salah, tapi hati-hati aja.
+-> Tanya Heri ciri jebakan FOMO di sosmed
+    Raka: Emang ciri-ciri orang yang kejebak FOMO di saham tuh gimana sih, Her?
+    Heri: Gampang banget keliatannya, Rak. Pertama, di grup atau sosmed yang dipamerin cuma cerita cuan besarnya aja biar kelihatan gampang untung.
+    Heri: Lama-lama otak kita kena efek ikut-ikutan arus dan ngerasa rugi kalau nggak ikutan, terus langsung beli tanpa cek laporan keuangannya.
+    Heri: Padahal wajar kok kalau kamu penasaran lihat Bima untung. Yang penting rasa penasarannya dipakai buat riset dan nyaring info dulu, bukan langsung keluarin duit.
+    Raka: Jadi rasa penasaran itu nggak salah ya, asal disaring dulu dan nggak ikut-ikutan buta?
+    Heri: Betul! Apalagi uang 5 jutamu itu tabungan laptop buat kuliah, bukan uang nganggur yang siap hilang dalam sehari.
+-> Cukup pahami dulu peringatannya
+    Raka: Oh... oke, Her...
 Heri: Udah, mending dipikir-pikir lagi deh. Aku balik kamar dulu ya.
-Raka: Oh... oke, Her...
+Raka: Iya Her, makasih ya...
 <<tutup_pintu EngselPintu>>
 
 <<wait 4>>
 Raka: ...hmmm..
 // Muncul pilihan di layar pemain
 -> Buka HP lagi dan beli saham. 'Beli'
+    <<sembunyikan_panah_kamus GameManager>>
     <<jump Fase_FOMO>>
 -> Kata Heri ada benarnya juga.'Nanti Dulu'
+    <<sembunyikan_panah_kamus GameManager>>
     <<jump Fase_Rasional>>
 
 ===
@@ -266,7 +274,7 @@ Raka: Kalau aku masukin sisa tabunganku yang 3 juta sekarang... dan harganya dit
 Raka: ...dalam beberapa hari aku bisa langsung beli laptop baru cash!
 
 <<wait 3>>
-Raka: Gimana nih? Bentar lagi bursa tutup jam 4 sore. Tambah muatan habisin semua sisa tabungan, atau biarin aja yang 2 juta?
+Raka: Gimana nih? Bentar lagi bursa tutup jam 4 sore. Tambah muatan, tahan dulu, atau bungkus untung 200 ribu sekarang?
 
 // Pilihan Kritis FOMO
 -> Tambah Muatan Rp 3.000.000!
@@ -292,6 +300,75 @@ Raka: Gimana nih? Bentar lagi bursa tutup jam 4 sore. Tambah muatan habisin semu
     <<tutup_AppSaham AppSahamManager>>
     <<tutup_hp HPmanager>>
     <<jump Fase_Anjlok_Hold>>
+-> Jual cepat sekarang, amankan untung Rp 200.000! (Take Profit)
+    Raka: Bungkus aja dulu deh untung 200 ribunya mumpung lagi hijau!
+    <<set_saldo GameManager 5200000>>
+    <<putar_sfx AudioManager order>>
+    <<reset_layar_saham AppSahamManager>>
+    <<wait 1>>
+    Raka: Order jual *Matched*! Modal 5 jutaku balik utuh, plus dapat untung bersih 200 ribu!
+    <<tutup_AppSaham AppSahamManager>>
+    <<tutup_hp HPmanager>>
+    <<jump Fase_FOMO_Take_Profit>>
+
+===
+
+title: Fase_FOMO_Take_Profit
+position: 390,450
+---
+// Jalur A3: Raka sempat Take Profit Rp 200.000 lalu diuji Overconfidence & Regret Aversion
+Raka: Hahaha, lumayan banget! Cuma modal klik-klik sebentar langsung dapat 200 ribu buat makan seminggu!
+Raka: Ternyata cari uang di pasar saham gampang banget ya. Heri aja tadi siang yang terlalu penakut.
+
+<<fade_out Manager>>
+<<stop_bgm AudioManager>>
+<<wait 2>>
+<<munculkan_teks Manager "Satu Jam Kemudian... Pukul 15.00 WIB">>
+<<wait 3>>
+<<hapus_teks Manager>>
+<<fade_in Manager>>
+<<putar_bgm AudioManager santai>>
+<<wait 1>>
+
+<<putar_sfx AudioManager notif>>
+<<wait 0.5>>
+<<putar_sfx AudioManager notif>>
+Raka: Eh, grup Telegram Master Trading rame banget lagi. Ada kabar apa nih?
+
+<<munculkan_hp HPmanager>>
+<<buka_AppGrup AppGrupManager>>
+<<ganti_layar_grup AppGrupManager 0>>
+<<wait 1.5>>
+
+Raka: Hah?! Anggota grup pada pamer cuan makin gila-gilaan?!
+Raka: Jangan bilang saham DUIT yang barusan kujual masih terbang terus...
+
+<<tutup_AppGrup AppGrupManager>>
+<<buka_AppSaham AppSahamManager>>
+<<ganti_layar_saham AppSahamManager 6>>
+<<wait 2>>
+
+Raka: ASTAGA! Harganya meroket sampai Rp 135?! Naik 35 persen!
+Raka: Aduh... nyesel banget tadi buru-buru kujual di harga 110!
+Raka: Kalau tadi nggak kujual dan malah masukin semua uangku, sekarang aku udah untung hampir dua juta!
+Raka: Panas banget rasanya lihat orang lain masih pesta cuan sementara aku keluar kecepetan... Masuk lagi aja kali ya mumpung masih naik?!
+
+-> Nyesel kecepetan jual! Masuk lagi pakai modal Rp 5.000.000!
+    Raka: Nggak mau tahu, aku nggak mau nyesel dua kali ketinggalan kereta!
+    Raka: Untung 200 ribu tadi kusimpan buat makan, modal 5 jutaku kumasukin semua sekarang ke DUIT!
+    <<jump Ending_C_Reentry>>
+-> Tahan emosi, coba cek laporan keuangannya dulu sebelum masuk lagi
+    Raka: Tunggu dulu... kok naiknya nggak wajar banget ya sampai lurus vertikal begini?
+    Raka: Dari tadi siang aku ikut beli dan jual tanpa pernah cek perusahaannya sama sekali. Coba kubuka laporan keuangannya dulu deh.
+    <<ganti_layar_saham AppSahamManager 9>>
+    <<wait 2>>
+    Raka: Lho... laba bersihnya minus berturut-turut tiap kuartal dari 2024 sampai sekarang?!
+    Raka: Utangnya juga lebih dari dua kali lipat modalnya! Perusahaan rugi parah begini kok harganya bisa terbang tinggi?!
+    Raka: Merinding aku... Berarti untung 200 ribu yang kudapat tadi itu murni kebetulan belaka, bukan karena aku jago trading!
+    Raka: Kalau aku kepedean terus nekat jual-beli masuk lagi di pucuk harga begini, bisa habis disapu bandar uang laptopku!
+    <<tutup_AppSaham AppSahamManager>>
+    <<tutup_hp HPmanager>>
+    <<jump Ending_E_Untung_Semu>>
 
 ===
 
@@ -314,7 +391,23 @@ Raka: Nilai kapitalisasinya cuma 42 Miliar...
 Raka: Rasio utangnya juga sampai 2.2, berarti utang perusahaannya lebih dari dua kali lipat modalnya!
 Raka: Keuangan perusahaan ini sepertinya jelek tapi kok bisa terbang tinggi sahamnya.
 <<tutup_AppSaham AppSahamManager>>
-<<tutup_hp HPmanager>>
+<<putar_sfx AudioManager notif>>
+Raka: Eh, barusan ada banyak notif masuk dari grup Telegram saham yang dikirim Bima...
+-> Intip obrolan grup biar nggak ketinggalan info
+    <<buka_AppGrup AppGrupManager>>
+    <<ganti_layar_grup AppGrupManager 0>>
+    <<wait 1.5>>
+    Raka: Buset, isinya pada pamer cuan puluhan juta semua...
+    Raka: Jujur agak kegoda sih lihat orang lain gampang banget dapat duit...
+    Raka: Tapi bentar. Baru aja kucek laporan keuangannya rugi terus dan utangnya numpuk.
+    Raka: Ini namanya jebakan ikut-ikutan arus. Kalau nggak kusaring dari sekarang, ujung-ujungnya aku cuma ngejar untung sesaat tanpa lihat risiko.
+    Raka: Mending kubisukan aja grup nggak jelas kayak gini biar pikiran tenang.
+    <<tutup_AppGrup AppGrupManager>>
+    <<tutup_hp HPmanager>>
+-> Tutup HP, nggak usah lihat grup pamer cuan
+    <<tutup_hp HPmanager>>
+    Raka: Nggak usah dibuka deh grup pamer cuan kayak gitu, cuma bikin panas mata dan goyah aja.
+    Raka: Udah bener fokus nyaring info dari data aslinya aja, bukan dari keramaian orang.
 Raka: Untung aku nggak langsung ikut-ikutan.
 Raka: Uang 5 juta ini tabungan buat beli laptop baru supaya kuliahku lancar. 
 Raka: Nggak rela aku kalau sampai hilang gara-gara serakah sesaat.
@@ -451,9 +544,17 @@ Bima: Disuruh beli sekarang juga!
 <<tutup_AppGrup AppGrupManager>>
 <<tutup_hp HPmanager>>
 
-Raka: Tapi Bim... tadi siang aku cek laporan keuangannya buruk, takutnya ini jebakan.
-Bima: Kau terlalu banyak pikir dan penakut
-Bima: Bursa jam 4 tutup, ambil keputusan!!
+-> Tunjukkan fakta laporan keuangan DUIT yang merugi ke Bima
+    Raka: Bim, serius deh. Tadi siang aku udah cek laporan keuangannya, perusahaan ini rugi terus dan utangnya numpuk!
+    Raka: Jangan-jangan kenaikan ini cuma pancingan bandar biar kita beli di pucuk?
+    Bima: Halah, laporan masa lalu mah basi, Rak! Di pasar saham itu yang penting ikutin arus uang gede!
+    Bima: Lihat pakai matamu sendiri, hari ini aku cuan jutaan, sedangkan kau yang kebanyakan baca data dapat apa? Nol!
+    Raka: ...
+    Bima: Udah jangan kebanyakan mikir! Bursa jam 4 tutup, ambil keputusan sekarang juga!!
+-> Diam saja dan makin bimbang melihat bukti profit Bima
+    Raka: Tapi Bim... tadi siang aku cek laporan keuangannya buruk, takutnya ini jebakan.
+    Bima: Kau terlalu banyak pikir dan penakut, Rak!
+    Bima: Kalau nunggu semuanya sempurna, kau cuma bakal jadi penonton seumur hidup! Bursa jam 4 tutup, ambil keputusan!!
 
 <<fade_out Manager>>
 <<stop_bgm AudioManager>>
@@ -474,6 +575,8 @@ Bima: Bursa jam 4 tutup, ambil keputusan!!
 
 Raka: ...hmmm
 Raka: Tabungan 5 jutaku... kalau tadi siang aku beliin DUIT, sekarang pasti udah untung hampir 2 juta...
+Raka: Aneh rasanya... padahal uangku nggak berkurang sepeser pun, tapi lihat orang lain untung malah bikin aku ngerasa rugi sendiri.
+Raka: Harganya udah naik 35 persen... kalau aku nekat masuk sekarang cuma karena takut ketinggalan, jangan-jangan aku malah kebeli di harga termahal?
 Raka: Hadeh, nyesel banget aku nggak beli tadi siang.
 Raka: ...Beli sekarang aja kali ya?!
 
@@ -645,9 +748,11 @@ Raka: Serok bawah? Average down?
 Raka: Berarti... dia nyuruh aku pakai sisa tabunganku yang 3 juta ini buat beli sahamnya lagi di harga bawah sekarang?
 Raka: Kata Master, kalau aku beli sekarang, harga rata-rataku bakal turun. Kalau besok naik dikit aja, aku udah langsung balik modal...
 
-// EDUKASI: Bahaya Average Down
+// EDUKASI: Bahaya Average Down & Disposition Effect
 
 // SPRITE: Raka, mengerutkan dahi - mencerna informasi ini
+Raka: Aneh ya... padahal jelas-jelas rugi, tapi rasanya berat banget buat ngakuin salah dan jual rugi sekarang.
+Raka: Kayak ada dorongan buat nahan terus sambil berharap besok balik naik... padahal kalau fundamental perusahaannya jelek, nambah modal di harga turun malah bikin makin tenggelam.
 Raka: Gimana nih?! Kalau aku biarin dan besok harganya longsor lagi ke bawah 90, uangku bakal makin hangus.
 Raka: Tapi kalau aku ikutin Master masukin sisa 3 jutaku... dan besok harganya beneran mantul naik, aku bisa selamat!
 
@@ -930,6 +1035,21 @@ Raka: Pelajaran berharga hari ini: Menahan diri dari rasa FOMO jauh lebih menyel
 
 <<fade_out Manager>>
 <<wait 3>>
+<<munculkan_teks Manager "Keesokan Harinya...">>
+<<wait 3>>
+<<hapus_teks Manager>>
+<<set_kamera_instan PLAYER meja>>
+<<fade_in Manager>>
+<<putar_bgm AudioManager calm>>
+<<wait 1>>
+
+Raka: Akhirnya uang 5 jutaku tetap utuh sesuai tujuan awalku buat beli laptop kuliah.
+Raka: Kemarin aku sadar satu hal penting... rasa takut ketinggalan lihat teman untung itu manusiawi, asal jangan dibalas pakai tindakan impulsif.
+Raka: Daripada ikut-ikutan beli saham pakai uang kebutuhan kuliah, lebih baik kupakai rasa penasaran ini buat belajar analisis saham dari dasar dulu.
+Raka: Nanti kalau laptop udah kebeli dan aku punya penghasilan atau uang dingin sendiri, barulah aku mulai berinvestasi dengan ilmu yang benar!
+
+<<fade_out Manager>>
+<<wait 3>>
 <<munculkan_teks Manager "ENDING D: AWAL INVESTOR CERDAS">>
 ===
 title: Ending_C_Rugi_Puncak
@@ -1052,4 +1172,146 @@ Raka: Tapi rasa FOMO membuat aku buta akan data itu.
 <<fade_out Manager>>
 <<wait 3>>
 <<munculkan_teks Manager "ENDING C: BELI DI PUNCAK">>
+===
+
+title: Ending_C_Reentry
+position: 760,920
+---
+// Jalur A3 -> Overtrading Re-Entry di Puncak (Berujung Ending C)
+-> Beli saham DUIT 5.000.000
+    <<potong_uang GameManager 5000000>>
+    <<putar_sfx AudioManager order>>
+    <<ganti_layar_saham AppSahamManager 7>>
+<<wait 1>>
+Raka: Order *Matched*! Dapet 370 Lot di harga 135!
+Raka: Hahaha, mantap! Untung 200 ribu tadi pagi masih di kantong, dan sekarang modal 5 jutaku udah masuk lagi!
+Raka: Tinggal tunggu ditarik naik sedikit lagi, langsung kubungkus cuan jutaan sore ini!
+<<tutup_AppSaham AppSahamManager>>
+<<tutup_hp HPmanager>>
+
+<<fade_out Manager>>
+<<wait 2>>
+<<munculkan_teks Manager "45 Menit Kemudian... (Pukul 15.45 WIB)">>
+<<wait 3>>
+<<hapus_teks Manager>>
+<<fade_in Manager>>
+<<putar_bgm AudioManager calm>>
+<<wait 1>>
+
+Raka: Haaah... bursa saham bentar lagi tutup jam 4 sore. Coba cek hasil cuanku ah.
+
+<<munculkan_hp HPmanager>>
+<<buka_AppSaham AppSahamManager>>
+<<ganti_layar_saham AppSahamManager 8>>
+<<wait 1.5>>
+
+Raka: ...Eh?!
+Raka: Kok grafiknya terjun bebas ke bawah?! Harganya dibanting dari 135 langsung ke 93?! ARB?!
+
+<<tutup_AppSaham AppSahamManager>>
+<<buka_chat AppChatManager grup_puncak>>
+<<wait 1>>
+
+Raka: Grup Telegramnya... dihapus?!
+Raka: Berarti pamer cuan tadi cuma umpan supaya orang serakah kayak aku masuk lagi di pucuk harga?!
+
+<<tutup_chat AppChatManager>>
+<<tutup_hp HPmanager>>
+<<wait 1>>
+
+Raka: Astaga... gara-gara nyesel cuma untung 200 ribu tadi, aku malah bolak-balik transaksi tanpa mikir dan sekarang nyangkut hampir dua juta!
+
+<<putar_sfx AudioManager pintu>>
+(Tok tok tok!)
+Raka: Suara ketukan pintu buru-buru... Siapa itu?
+<<ubah_node Pintu Ending_C_Reentry_Buka_Pintu>>
+<<aktifkan_interaksi Pintu>>
+<<tampilkan_tugas BoxTugasManager>>
+<<ubah_tugas BoxTugasManager "Buka Pintu">>
+===
+
+title: Ending_C_Reentry_Buka_Pintu
+position: 760,1080
+---
+<<sembunyikan_tugas BoxTugasManager>>
+<<matikan_interaksi Pintu>>
+<<buka_pintu EngselPintu>>
+<<wait 1>>
+
+Heri: Rak! Saham DUIT barusan dibanting parah sampai ARB menjelang bursa tutup! Kau aman kan?!
+Raka: Hancur, Her... Uang 5 jutaku nyangkut semua di harga pucuk 135...
+Heri: Hah?! Kok bisa di 135?! Bukannya kau bilang dari siang mau coba masuk?!
+Raka: Tadi siang aku sempat beli 2 juta terus kujual di 110, Her... sempat untung 200 ribu.
+Raka: Tapi pas lihat harganya lanjut terbang ke 135, aku kepedean sekaligus nyesel kecepetan jual. Akhirnya aku nekat masuk lagi pakai seluruh 5 jutaku!
+Heri: Ya ampun, Rak... Itulah jebakan jual-beli berlebihan karena FOMO.
+Heri: Untung kecil di awal sering bikin kita ngerasa jago, lalu pas harga makin naik kita panik kejar-kejaran harga dan akhirnya malah jadi pintu keluar bandar di puncak!
+Raka: Untung 200 ribu tadi nggak ada artinya dibanding uang laptopku yang sekarang terkunci dan anjlok hampir dua juta, Her...
+Heri: Yang sabar ya, Rak. Jadikan ini pengingat keras kalau mengejar harga tanpa cek fundamental ujungnya selalu jadi korban di pucuk.
+<<tutup_pintu EngselPintu>>
+<<wait 2>>
+
+Raka: Aku kira aku udah pintar karena sempat untung tadi siang... ternyata aku cuma umpan yang balik lagi ke kail pancingan bandar.
+
+<<fade_out Manager>>
+<<wait 3>>
+<<munculkan_teks Manager "ENDING C: BELI DI PUNCAK">>
+===
+
+title: Ending_E_Untung_Semu
+position: 420,760
+---
+// Jalur A3 -> Cek Fundamental & Tahan Diri (Ending E: Sadar dari Untung Semu)
+Raka: Haaah... untung aja aku nyempatin buka laporan keuangannya barusan.
+Raka: Hampir aja rasa kepedean gara-gara untung 200 ribu tadi bikin aku buta dan masukin seluruh tabungan laptopku di pucuk!
+Raka: Udah cukup. Aplikasi sahamnya kututup sekarang, jangan sampai tergoda buka-buka grup lagi.
+
+<<fade_out Manager>>
+<<wait 3>>
+<<munculkan_teks Manager "Pukul 16.00 WIB (Bursa Saham Tutup)">>
+<<wait 3>>
+<<hapus_teks Manager>>
+<<fade_in Manager>>
+<<putar_bgm AudioManager calm>>
+<<wait 1>>
+
+Raka: Jam 4 sore... bursa akhirnya tutup.
+Raka: Tabungan 5 jutaku aman, malah ketambahan 200 ribu. Tapi jujur jantungku masih deg-degan ngebayangin betapa tipisnya aku sama jurang tadi.
+
+<<putar_sfx AudioManager pintu>>
+(Tok... Tok... Tok...)
+Raka: Eh, ada yang ngetok pintu kamar. Coba kubuka dulu.
+<<ubah_node Pintu Ending_E_Buka_Pintu>>
+<<aktifkan_interaksi Pintu>>
+<<tampilkan_tugas BoxTugasManager>>
+<<ubah_tugas BoxTugasManager "Buka Pintu">>
+===
+
+title: Ending_E_Buka_Pintu
+position: 420,920
+---
+<<sembunyikan_tugas BoxTugasManager>>
+<<matikan_interaksi Pintu>>
+<<buka_pintu EngselPintu>>
+<<wait 1>>
+
+Heri: Rak! Kau tadi siang jadi ikut beli saham DUIT nggak?!
+Raka: Jujur tadi siang aku sempat bandel beli 2 juta, Her... terus pas naik ke 110 buru-buru kujual, sempat dapet untung 200 ribu.
+Heri: Hah?! Terus uangmu aman nggak sekarang?! Soalnya barusan menjelang jam 4 sore saham DUIT dibanting hancur sampai ARB ke 93, grup VIP-nya juga langsung lenyap!
+Raka: HAH?! Serius dibanting ke 93?!
+Raka: Ya Tuhan... tadi jam 3 sore pas harganya terbang ke 135, tanganku udah gatel banget mau masuk lagi pakai 5 juta gara-gara nyesel kecepetan jual!
+Raka: Untung aku tahan diri dan iseng cek laporan keuangannya dulu. Begitu lihat perusahaannya rugi terus dan utangnya numpuk, aku langsung sadar dan batal beli!
+Heri: Wah, kau bener-bener selamat dari lubang jarum, Rak!
+Heri: Banyak banget pemula yang hancur gara-gara jebakan *untung kebetulan* kayak gitu. Sekali kebetulan untung dari ikut-ikutan, mereka ngerasa udah jago dan terus transaksi berulang sampai akhirnya disapu habis di pucuk!
+Raka: Bener banget, Her. Untung 200 ribu tadi sempat bikin aku ngerasa cari uang di saham itu gampang. Padahal aslinya aku cuma lagi beruntung keluar sebelum bomnya meledak.
+Raka: Kapok aku spekulasi pakai tabungan kuliah. Mulai sekarang aku mau belajar analisis saham yang bener dulu sebelum berani terjun pakai uang dingin!
+Heri: Mantap, Rak! Menyadari batas antara keberuntungan dan ilmu itu langkah awal paling penting buat jadi investor sejati. Aku balik kamar dulu ya!
+<<tutup_pintu EngselPintu>>
+<<wait 2>>
+
+Raka: Hari ini aku dapat pelajaran mahal tanpa harus kehilangan tabungan laptopku.
+Raka: Keuntungan instan tanpa dasar ilmu hanyalah untung semu... dan kesadaran untuk berhenti tepat waktu yang menyelamatkan masa depanku.
+
+<<fade_out Manager>>
+<<wait 3>>
+<<munculkan_teks Manager "ENDING E: SADAR DARI UNTUNG SEMU">>
 ===

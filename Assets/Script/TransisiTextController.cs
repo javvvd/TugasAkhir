@@ -311,7 +311,7 @@ public class TransisiTextController : MonoBehaviour
             PlayerPrefs.SetInt("Ending_A_Unlocked", 1);
             PlayerPrefs.Save();
 
-            badgeStr = "ENDING 1 DARI 4";
+            badgeStr = "ENDING 1 DARI 5";
             ColorUtility.TryParseHtmlString("#FCA5A5", out accentColor); // Coral lembut
             judulStr = "KEBANGKRUTAN TOTAL";
             subjudulStr = "Terjebak Uang Panas & Menolak Realita";
@@ -326,7 +326,7 @@ public class TransisiTextController : MonoBehaviour
             PlayerPrefs.SetInt("Ending_B_Unlocked", 1);
             PlayerPrefs.Save();
 
-            badgeStr = "ENDING 2 DARI 4";
+            badgeStr = "ENDING 2 DARI 5";
             ColorUtility.TryParseHtmlString("#FDE047", out accentColor); // Kuning emas hangat
             judulStr = "BERANI CUT LOSS";
             subjudulStr = "Disiplin Membatasi Kerugian";
@@ -341,14 +341,14 @@ public class TransisiTextController : MonoBehaviour
             PlayerPrefs.SetInt("Ending_C_Unlocked", 1);
             PlayerPrefs.Save();
 
-            badgeStr = "ENDING 3 DARI 4";
+            badgeStr = "ENDING 3 DARI 5";
             ColorUtility.TryParseHtmlString("#FDBA74", out accentColor); // Amber lembut
             judulStr = "BELI DI PUNCAK";
             subjudulStr = "Korban Euforia & Pintu Keluar Bandar";
             narasiStr = "<b>Evaluasi Keputusanmu:</b>\n" +
                         "• <b>Buying at Peak (FOMO):</b> Rasa takut tertinggal keuntungan membuatmu nekat membeli di harga tertinggi.\n" +
                         "• <b>Abaikan Fundamental:</b> Kamu menutup mata terhadap kinerja perusahaan demi mengejar keuntungan instan.\n" +
-                        "• <b>Exit Liquidity Bandar:</b> Pembelian impulsifmu dijadikan bandar untuk merealisasikan keuntungan (*Pump and Dump*).";
+                        "• <b>Exit Liquidity Bandar:</b> Pembelian impulsifmu dijadikan bandar untuk merealisasikan keuntungan (<i>Pump and Dump</i>).";
             edukasiStr = "Tindakan Spekulatif didorong oleh rasa takut ketinggalan keuntungan. Akhirnya kamu terjebak di harga tinggi.";
         }
         else if (upper.Contains("ENDING D"))
@@ -356,7 +356,7 @@ public class TransisiTextController : MonoBehaviour
             PlayerPrefs.SetInt("Ending_D_Unlocked", 1);
             PlayerPrefs.Save();
 
-            badgeStr = "ENDING 4 DARI 4";
+            badgeStr = "ENDING 4 DARI 5";
             ColorUtility.TryParseHtmlString("#86EFAC", out accentColor); // Hijau mint cerah
             judulStr = "INVESTOR BIJAK";
             subjudulStr = "Menang Melawan Jebakan Emosi";
@@ -365,6 +365,21 @@ public class TransisiTextController : MonoBehaviour
                         "• <b>Patuhi Fundamental:</b> Kamu mengutamakan data kinerja keuangan perusahaan di atas rumor dan bisikan spekulatif.\n" +
                         "• <b>Disiplin Finansial:</b> Kamu memegang teguh komitmen menjaga tabungan laptop demi masa depan kuliahmu.\n";
             edukasiStr = "Kedisiplinan dan literasi adalah perisai terkuat melawan manipulasi pasar. Kemenangan sejati seorang investor adalah kemampuannya mengendalikan emosi dan melindungi modal berharga.";
+        }
+        else if (upper.Contains("ENDING E"))
+        {
+            PlayerPrefs.SetInt("Ending_E_Unlocked", 1);
+            PlayerPrefs.Save();
+
+            badgeStr = "ENDING 5 DARI 5";
+            ColorUtility.TryParseHtmlString("#93C5FD", out accentColor); // Biru langit cerah
+            judulStr = "SADAR DARI UNTUNG SEMU";
+            subjudulStr = "Waspada Bias Percaya Diri Berlebih";
+            narasiStr = "<b>Evaluasi Keputusanmu:</b>\n" +
+                        "• <b>Sadar Untung Kebetulan:</b> Kamu sempat meraih profit instan karena FOMO, namun sadar itu murni keberuntungan semu, bukan keahlian.\n" +
+                        "• <b>Tolak Overtrading:</b> Kamu berhasil menahan dorongan masuk kembali di harga puncak saat melihat saham terus terbang.\n" +
+                        "• <b>Kembali ke Fundamental:</b> Pemeriksaan laporan keuangan menyelamatkan modalmu tepat sebelum harga dibanting bandar.\n";
+            edukasiStr = "Keuntungan sesaat dari spekulasi sering memicu rasa percaya diri berlebih (Overconfidence). Mengenali batas keberuntungan dan memeriksa fundamental mencegahmu terjebak transaksi impulsif berulang.";
         }
         else
         {
