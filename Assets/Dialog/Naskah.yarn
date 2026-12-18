@@ -336,14 +336,13 @@ Raka: Ternyata cari uang di pasar saham gampang banget ya. Heri aja tadi siang y
 Raka: Eh, grup Telegram Master Trading rame banget lagi. Ada kabar apa nih?
 
 <<munculkan_hp HPmanager>>
-<<buka_AppGrup AppGrupManager>>
-<<ganti_layar_grup AppGrupManager 0>>
+<<buka_chat AppChatManager grup_hype>>
 <<wait 1.5>>
 
 Raka: Hah?! Anggota grup pada pamer cuan makin gila-gilaan?!
 Raka: Jangan bilang saham DUIT yang barusan kujual masih terbang terus...
 
-<<tutup_AppGrup AppGrupManager>>
+<<tutup_chat AppChatManager>>
 <<buka_AppSaham AppSahamManager>>
 <<ganti_layar_saham AppSahamManager 6>>
 <<wait 2>>
@@ -533,7 +532,7 @@ Raka: naik sampai Rp 135?!
 Raka: Grafiknya naik vertikal!
 
 <<tutup_AppSaham AppSahamManager>>
-<<buka_AppGrup AppGrupManager>>
+<<buka_chat AppChatManager grup_hype>>
 <<wait 1>>
 
 Bima: Nih, liat grup VIP Master Trading!
@@ -541,7 +540,7 @@ Bima: Pengikutnya pada cuan, sampai puluhan juta!
 Bima: Tuh, baca pesan yang Master Trading barusan!
 Bima: Disuruh beli sekarang juga!
 
-<<tutup_AppGrup AppGrupManager>>
+<<tutup_chat AppChatManager>>
 <<tutup_hp HPmanager>>
 
 -> Tunjukkan fakta laporan keuangan DUIT yang merugi ke Bima
@@ -1184,7 +1183,6 @@ position: 760,920
     <<ganti_layar_saham AppSahamManager 7>>
 <<wait 1>>
 Raka: Order *Matched*! Dapet 370 Lot di harga 135!
-Raka: Hahaha, mantap! Untung 200 ribu tadi pagi masih di kantong, dan sekarang modal 5 jutaku udah masuk lagi!
 Raka: Tinggal tunggu ditarik naik sedikit lagi, langsung kubungkus cuan jutaan sore ini!
 <<tutup_AppSaham AppSahamManager>>
 <<tutup_hp HPmanager>>
@@ -1298,7 +1296,7 @@ Heri: Rak! Kau tadi siang jadi ikut beli saham DUIT nggak?!
 Raka: Jujur tadi siang aku sempat bandel beli 2 juta, Her... terus pas naik ke 110 buru-buru kujual, sempat dapet untung 200 ribu.
 Heri: Hah?! Terus uangmu aman nggak sekarang?! Soalnya barusan menjelang jam 4 sore saham DUIT dibanting hancur sampai ARB ke 93, grup VIP-nya juga langsung lenyap!
 Raka: HAH?! Serius dibanting ke 93?!
-Raka: Ya Tuhan... tadi jam 3 sore pas harganya terbang ke 135, tanganku udah gatel banget mau masuk lagi pakai 5 juta gara-gara nyesel kecepetan jual!
+Raka: tadi jam 3 sore pas harganya terbang ke 135, tanganku udah gatel banget mau masuk lagi pakai 5 juta gara-gara nyesel kecepetan jual!
 Raka: Untung aku tahan diri dan iseng cek laporan keuangannya dulu. Begitu lihat perusahaannya rugi terus dan utangnya numpuk, aku langsung sadar dan batal beli!
 Heri: Wah, kau bener-bener selamat dari lubang jarum, Rak!
 Heri: Banyak banget pemula yang hancur gara-gara jebakan *untung kebetulan* kayak gitu. Sekali kebetulan untung dari ikut-ikutan, mereka ngerasa udah jago dan terus transaksi berulang sampai akhirnya disapu habis di pucuk!

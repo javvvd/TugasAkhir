@@ -13,6 +13,7 @@ public class ChatManager : MonoBehaviour
     public GameObject chatGrupAnjlok;
     public GameObject chatGrupHold;
     public GameObject chatGrupPuncak;
+    public GameObject chatGrupHype;
 
     [Header("Daftar Pesan Bima Pagi")]
     public GameObject[] daftarPesanBima;
@@ -23,7 +24,7 @@ public class ChatManager : MonoBehaviour
         // Hanya cari PanelHandphone jika masih ada referensi yang belum terpasang di Inspector
         if (appChat != null && layarTelepon != null &&
             chatBimaBangkrut != null && chatBimaSelamat != null &&
-            chatGrupAnjlok != null && chatGrupHold != null && chatGrupPuncak != null)
+            chatGrupAnjlok != null && chatGrupHold != null && chatGrupPuncak != null && chatGrupHype != null)
         {
             return;
         }
@@ -52,6 +53,7 @@ public class ChatManager : MonoBehaviour
             if (chatGrupAnjlok == null) chatGrupAnjlok = t.Find("Chat_grup_anjlok")?.gameObject;
             if (chatGrupHold == null) chatGrupHold = t.Find("Chat_grup_hold")?.gameObject;
             if (chatGrupPuncak == null) chatGrupPuncak = t.Find("Chat_grup_puncak")?.gameObject;
+            if (chatGrupHype == null) chatGrupHype = t.Find("Chat_grup_hype")?.gameObject;
         }
     }
 
@@ -76,6 +78,7 @@ public class ChatManager : MonoBehaviour
         if (chatGrupAnjlok != null) chatGrupAnjlok.SetActive(false);
         if (chatGrupHold != null) chatGrupHold.SetActive(false);
         if (chatGrupPuncak != null) chatGrupPuncak.SetActive(false);
+        if (chatGrupHype != null) chatGrupHype.SetActive(false);
     }
 
     [YarnCommand("buka_chat")]
@@ -137,6 +140,16 @@ public class ChatManager : MonoBehaviour
                 {
                     chatGrupPuncak.SetActive(true);
                     AktifkanKontenPesan(chatGrupPuncak);
+                }
+                break;
+
+            case "grup_hype":
+            case "chat_grup_hype":
+            case "hype":
+                if (chatGrupHype != null)
+                {
+                    chatGrupHype.SetActive(true);
+                    AktifkanKontenPesan(chatGrupHype);
                 }
                 break;
 
